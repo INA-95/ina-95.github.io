@@ -1,7 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Predictive multiplicity | Ina Park</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research | Ina Park</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:opsz,wght@14..32,300..500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
   <link rel="stylesheet" href="style.css"></head><body>
-<header><nav aria-label="Main navigation"><a class="name" href="index.html">Ina Park</a><a href="index.html#about">About</a><a aria-current="page" href="research.html">Research</a><a href="index.html#work">Projects</a></nav></header>
-<main class="narrow article"><span class="meta">Interpretable machine learning · UC San Diego</span><h1>When equally accurate models disagree</h1><p>Accuracy counts correct predictions across a dataset. It leaves open a second question. If I switch to another model with the same accuracy, does the prediction for an individual change?</p><h2>A four-row example</h2><p>Imagine two binary inputs. The outcome is positive when exactly one input is on. This creates a diagonal pattern, known as XOR.</p><table><thead><tr><th>First input</th><th>Second input</th><th>Outcome</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Negative</td></tr><tr><td>0</td><td>1</td><td>Positive</td></tr><tr><td>1</td><td>0</td><td>Positive</td></tr><tr><td>1</td><td>1</td><td>Negative</td></tr></tbody></table><p>A linear classifier can get three of the four rows right. Several lines reach that score, each missing a different row. A depth-two tree can use both inputs to classify all four correctly.</p><h2>What happened with COMPAS?</h2><p>In my simplified comparison using age and prior record, the best linear classifier and the best depth-two tree agreed on all four input groups. Both correctly classified 3,584 of 6,172 observations. Agreement across these two models still left many individual errors.</p><h2>What I took away</h2><p>To evaluate a model switch, I want to know both how the overall score changes and whose predictions change. The answers depend on the data and on which models I compare.</p><a href="index.html#work">Explore selected work</a></main><footer>San Diego, California · © 2026 Ina Park</footer></body></html>
+<header><nav aria-label="Main navigation"><a class="name" href="index.html">Ina Park</a><a href="index.html#about">About</a><a aria-current="page" href="research.html">Research</a><a href="projects.html">Projects</a></nav></header>
+<main class="narrow list">
+  <h1>Research</h1>
+  <article>
+    <h2><a href="predictive-multiplicity.html">When equally accurate models disagree</a></h2>
+    <span class="meta">UC San Diego · DSC 291 final project · Interpretable machine learning</span>
+    <p>How much can individual predictions change when model accuracy barely moves? I used controlled experiments and 6,172 COMPAS records to examine how model class, available features, and false positive rate caps shape prediction disagreement.</p>
+  </article>
+  <article id="thesis">
+    <h2><a href="behavioral-analytics.html">Behavioral Analytics under Risk Contexts</a></h2>
+    <span class="meta">Kyung Hee University · Master’s thesis</span>
+    <p>How did fear and resistance to restrictions shape dining decisions during COVID-19? I used survey data and structural equation modeling to examine how both responses related to seeking or avoiding risk information.</p>
+  </article>
+  <article>
+    <h2><a href="impulse-purchase.html">Impulsive Purchase Behavior Analysis</a></h2>
+    <span class="meta">Undergraduate capstone project · Consumer behavior · Factor analysis and regression</span>
+    <p>I used survey data to study how consumer lifestyle traits relate to impulse buying under three types of retail cues: store atmosphere, packaging, and point-of-purchase advertising.</p>
+  </article>
+</main><footer>San Diego, California · © 2026 Ina Park</footer></body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impulsive Purchase Behavior Analysis | Ina Park</title>
+  <meta name="description" content="Research on how consumer lifestyles relate to impulse buying across three in-store cues.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:opsz,wght@14..32,300..500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="name" href="index.html">Ina Park</a>
+      <a href="index.html#about">About</a>
+      <a href="research.html" aria-current="true">Research</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main class="narrow article">
+    <a href="research.html">Back to research</a>
+    <h1>Impulsive Purchase Behavior Analysis</h1>
+    <p class="meta">Undergraduate capstone project · Consumer behavior · Exploratory factor analysis · Multiple regression</p>
+    <img class="project-photo" src="impulsive.avif" width="800" height="450" alt="">
+
+    <h2>Research Overview</h2>
+    <p>I examined how consumer lifestyles relate to impulse buying in three retail settings: store atmosphere, product packaging, and point-of-purchase (POP) advertising, such as displays near a product.</p>
+
+    <h2>Research Question</h2>
+    <p>Which lifestyle traits are associated with impulse buying, and do those associations differ across the three types of in-store cues?</p>
+
+    <h2>Research Model</h2>
+    <figure class="architecture-figure">
+      <ol class="architecture-flow impulse-flow" role="list">
+        <li>Lifestyle factors</li>
+        <li>
+          <ul class="impulse-conditions" aria-label="In-store conditions">
+            <li>Store atmosphere</li>
+            <li>Packaging</li>
+            <li>Point-of-purchase advertising</li>
+          </ul>
+        </li>
+        <li>Impulsive purchasing</li>
+      </ol>
+      <figcaption><strong>Research model.</strong> Each in-store condition was analyzed in a separate regression to examine the association between lifestyle factors and impulsive purchasing.</figcaption>
+    </figure>
+
+    <h2>Study Design</h2>
+    <p>I used exploratory factor analysis on Likert-scale survey responses in SPSS to identify six lifestyle dimensions. The six factors explained more than half of the variance in the survey items. I then fit a separate multiple regression for each retail cue and compared the standardized coefficients.</p>
+
+    <h2>Key Findings</h2>
+    <div class="results-table-scroll" role="region" aria-labelledby="impulse-results" tabindex="0">
+      <table class="results-table research-findings">
+        <caption id="impulse-results">Selected standardized regression coefficients (β)</caption>
+        <thead><tr><th scope="col">In-store cue</th><th scope="col">Stimulation-seeking</th><th scope="col">Other notable association</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Store atmosphere</th><td>0.218</td><td>—</td></tr>
+          <tr><th scope="row">Packaging</th><td>0.158</td><td>Self-expressive (0.176)</td></tr>
+          <tr><th scope="row">POP advertising</th><td>0.201</td><td>Self-creative (0.266)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Stimulation-seeking was positively associated with impulse buying across all three conditions. The strongest positive coefficient in the advertising model was for the self-creative factor, and self-expression was positively associated with impulse buying in the packaging model.</p>
+
+    <h2>Implications &amp; Limitations</h2>
+    <p>Different retail cues may appeal to different lifestyle groups. The results describe associations in survey data. The learning-seeking factor also had comparatively low internal consistency (Cronbach’s α = 0.554), which limits confidence in conclusions about that factor.</p>
+    <p><a href="https://github.com/INA-95/research_portfolio/blob/main/research_impulse_purchase/Impulsive_purchase_behavior_analysis.pdf">Read the full paper (PDF)</a> · <a href="https://github.com/INA-95/research_portfolio/tree/main/research_impulse_purchase">View the research repository</a></p>
+  </main>
+  <footer>San Diego, California · © 2026 Ina Park</footer>
+</body>
+</html>

@@ -81,11 +81,11 @@ nav a:hover {
   text-decoration: underline;
 }
 
-nav a[href="research.html"] {
+nav a[aria-current] {
   color: var(--accent);
 }
 
-nav a[href="research.html"]:hover {
+nav a[aria-current]:hover {
   color: var(--accent-hover);
 }
 
@@ -97,18 +97,22 @@ nav .name {
 
 .hero {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: flex-end;
-  gap: 36px;
-  padding: 76px 22px 70px;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  min-height: calc(100svh - 61px);
+  padding: 32px 22px;
 }
 
 .hero img {
   display: block;
-  width: min(300px, 100%);
+  width: min(300px, 100%, 45svh);
   height: auto;
-  box-shadow: rgba(15, 23, 42, 0.04) 0 1px 2px,
-    rgba(15, 23, 42, 0.08) 0 4px 16px;
+  aspect-ratio: 676 / 810;
+  object-fit: cover;
+  object-position: center top;
 }
 
 h1,
@@ -128,6 +132,37 @@ h1 {
 .hero p {
   color: var(--sub);
   margin: 0;
+}
+
+.hero h1 {
+  margin-top: 0;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #242424;
+}
+
+.profile-links a:hover {
+  color: #575757;
+}
+
+.profile-links svg {
+  width: 20px;
+  height: 20px;
 }
 
 .about {
@@ -178,6 +213,7 @@ h1 {
 }
 
 .card h3,
+.list article h2,
 .list h3 {
   font-family: var(--font-body);
   font-size: 28px;
@@ -210,6 +246,18 @@ h1 {
   margin: 10px 0;
 }
 
+.list article :is(h2, h3) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.list article :is(h2, h3) a:hover,
+.list article :is(h2, h3) a:focus-visible {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
 .meta {
   font: 14px/1.6 var(--font-mono);
   color: var(--sub);
@@ -227,9 +275,174 @@ footer {
   font-size: clamp(40px, 6vw, 64px);
 }
 
+.project-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.clickbait-cover {
+  max-width: 560px;
+  margin: 24px auto;
+}
+
+.result-figure {
+  max-width: 420px;
+  margin: 16px auto;
+}
+
+.result-screens {
+  position: relative;
+  aspect-ratio: 1200 / 910;
+  overflow: hidden;
+}
+
+.result-photo {
+  position: absolute;
+  top: -33.85%;
+  left: 0;
+  clip-path: polygon(
+    5.50% 33.78%, 5.83% 32.21%, 6.92% 30.87%, 8.42% 30.09%,
+    9.83% 29.85%, 31.17% 29.85%, 31.17% 29.07%, 31.50% 27.49%,
+    32.42% 26.24%, 33.92% 25.29%, 35.42% 24.90%, 64.17% 24.90%,
+    65.75% 25.22%, 67.08% 26.08%, 68.00% 27.34%, 68.50% 29.07%,
+    68.50% 29.77%, 90.33% 29.77%, 91.75% 30.01%, 93.17% 30.87%,
+    94.08% 32.21%, 94.42% 33.70%, 94.42% 83.11%, 94.08% 84.60%,
+    93.17% 85.86%, 91.75% 86.65%, 90.33% 86.96%, 68.50% 86.96%,
+    68.50% 90.89%, 68.17% 92.38%, 67.25% 93.64%, 65.75% 94.50%,
+    64.25% 94.82%, 35.42% 94.82%, 33.83% 94.50%, 32.42% 93.64%,
+    31.50% 92.38%, 31.17% 90.89%, 31.17% 87.04%, 9.67% 87.04%,
+    8.25% 86.80%, 6.83% 85.94%, 5.92% 84.68%, 5.50% 83.11%
+  );
+}
+
+.architecture-figure {
+  margin: 24px 0;
+}
+
+.architecture-steps {
+  list-style: none;
+  padding: 0;
+}
+
+.architecture-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.architecture-flow > li,
+.impulse-conditions > li,
+.risk-model-origin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.risk-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1.5fr));
+  gap: 16px 22px;
+}
+
+.risk-model-origin {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.risk-model .architecture-flow {
+  grid-column: 2 / -1;
+  position: relative;
+}
+
+.risk-model .architecture-flow::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  width: 22px;
+  color: var(--accent);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.risk-model-origin::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 5px;
+  border-top: 1px solid var(--accent);
+}
+
+.risk-model .architecture-flow:first-of-type::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  height: calc(100% + 16px);
+  border-left: 1px solid var(--accent);
+}
+
+.architecture-flow > li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -23px;
+  width: 22px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--accent);
+  clip-path: polygon(0 43%, 69% 43%, 69% 0, 100% 50%, 69% 100%, 69% 57%, 0 57%);
+}
+
+.impulse-flow {
+  grid-auto-columns: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.impulse-flow > li:nth-child(2) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.impulse-conditions {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.architecture-figure figcaption,
+.result-figure figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
 .article h2 {
   font-size: 31px;
   margin-top: 34px;
+}
+
+.project-photo ~ h2 ~ h2 {
+  margin-top: 50px;
 }
 
 table {
@@ -245,7 +458,144 @@ td {
   border-bottom: 1px solid var(--border);
 }
 
+.results-table-scroll {
+  overflow-x: auto;
+  margin-block: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.results-table-scroll:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.results-table {
+  min-width: 620px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.results-table caption {
+  padding: 12px 10px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.results-table thead {
+  background: var(--accent-light);
+  color: var(--ink);
+}
+
+.results-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.results-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table th:not(:first-child) {
+  text-align: right;
+}
+
+.research-findings {
+  min-width: 420px;
+}
+
+.research-table-figure .results-table-scroll {
+  margin: 0;
+}
+
+.research-table-figure figcaption {
+  font-size: inherit;
+}
+
+.research-findings th,
+.research-findings th:not(:first-child),
+.research-findings td {
+  text-align: left;
+  vertical-align: top;
+}
+
+.test-heading {
+  font-size: 24px;
+  margin-top: 24px;
+}
+
+.test-tables {
+  display: grid;
+  gap: 16px;
+}
+
+.test-tables table {
+  margin: 0;
+  font-size: 14px;
+}
+
+.test-tables caption {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.test-tables th,
+.test-tables td {
+  padding: 6px 4px;
+}
+
+.test-expected tbody strong {
+  background: var(--accent-light);
+  color: var(--ink);
+}
+
 @media (max-width: 680px) {
+  .risk-model {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .risk-model-origin {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .risk-model .architecture-flow {
+    grid-column: auto;
+    grid-auto-rows: 1fr;
+  }
+
+  .risk-model .architecture-flow::before {
+    content: "↓";
+    top: -21px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .risk-model-origin::after,
+  .risk-model .architecture-flow:first-of-type::after {
+    display: none;
+  }
+
+  .architecture-flow {
+    grid-auto-flow: row;
+  }
+
+  .architecture-flow > li,
+  .impulse-conditions > li {
+    min-height: 44px;
+  }
+
+  .architecture-flow > li + li::before {
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .impulse-flow {
+    grid-template-columns: 1fr;
+  }
+
   nav {
     gap: 12px;
     padding: 0 14px;
@@ -256,15 +606,7 @@ td {
   }
 
   .hero {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    text-align: center;
-    padding: 34px 18px 48px;
-  }
-
-  .hero h1 {
-    margin-top: 0;
+    padding-inline: 18px;
   }
 
   .about {

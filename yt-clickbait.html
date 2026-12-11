@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yt-clickbait | Ina Park</title>
+  <meta name="description" content="A DSC 200 team project on whether YouTube title features improve view prediction.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:opsz,wght@14..32,300..500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="name" href="index.html">Ina Park</a>
+      <a href="index.html#about">About</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="true">Projects</a>
+    </nav>
+  </header>
+  <main class="narrow article">
+    <a href="projects.html">Back to projects</a>
+    <h1>Does Clickbait Work?</h1>
+    <p class="meta">UC San Diego · DSC 200 team project · Text analysis and regression</p>
+    <img class="project-photo clickbait-cover" src="clickbait.webp" width="1280" height="720" alt="A fishhook catches a mouse cursor beneath the word Clickbait">
+
+    <h2>Project Overview</h2>
+    <p>How much does a YouTube title tell us about a video’s performance once we account for who made it? Our team analyzed 78,180 trending videos with English-language titles from the United States, the United Kingdom, and Canada. We examined views, likes per view, and comments per view.</p>
+
+    <h2>Study Design</h2>
+    <p>We kept one record per video and compared regression models using rule-based features, sentiment scores, TF-IDF, and sentence embeddings. Baseline models accounted for factors such as video age, category, and publication timing.</p>
+    <figure class="architecture-figure">
+      <ol class="architecture-flow" role="list">
+        <li>Load data</li>
+        <li>Clean &amp; filter</li>
+        <li>Split by channel</li>
+        <li>Extract title features</li>
+        <li>Fit &amp; evaluate models</li>
+      </ol>
+      <figcaption>
+        <strong>Analysis pipeline.</strong>
+        <a href="https://github.com/kkakkary/yt-clickbait/blob/main/docs/SPEC.md#41-activity-diagram--pipeline-run">View the full pipeline diagram</a>
+      </figcaption>
+    </figure>
+    <ul>
+      <li><strong>Across creators.</strong> We held out entire channels to test whether titles helped predict performance for creators the model had never seen.</li>
+      <li><strong>Within creators.</strong> We held out each eligible channel’s newest videos and used its historical performance as a baseline to test how much the title added.</li>
+    </ul>
+
+    <h2>My Contribution</h2>
+    <p>I designed the 14 rule-based title features and wrote acceptance criteria for their outputs. For example, I specified that a sample title should yield exactly three exclamation marks, one question mark, and one emoji, so we could check the extraction against known values.</p>
+    <p><a href="https://github.com/kkakkary/yt-clickbait/blob/main/notebooks/03_rules_modeling.ipynb">View the rule-based modeling notebook</a></p>
+
+    <h2>Key Findings</h2>
+    <div class="results-table-scroll" role="region" aria-labelledby="rule-results-caption" tabindex="0">
+      <table class="results-table">
+        <caption id="rule-results-caption">Log-view prediction with and without the 14 rule-based title features</caption>
+        <thead>
+          <tr>
+            <th scope="col">Evaluation setting</th>
+            <th scope="col">Controls RMSE</th>
+            <th scope="col">Controls + rules RMSE</th>
+            <th scope="col">RMSE reduction</th>
+            <th scope="col">R² increase (pp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Later videos from known channels</th>
+            <td>0.7385</td><td>0.7350</td><td>0.0035</td><td>0.3857</td>
+          </tr>
+          <tr>
+            <th scope="row">Videos from unseen channels</th>
+            <td>1.2048</td><td>1.2029</td><td>0.0019</td><td>0.2727</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Adding the 14 title features slightly reduced test RMSE in both settings, with a larger reduction for later videos from known channels (0.0035) than for videos from unseen channels (0.0019).</p>
+
+    <h2>Scaling</h2>
+    <figure class="architecture-figure">
+      <a href="yt-clickbait-scaling.png">
+        <img class="project-photo" src="yt-clickbait-scaling.png" width="1211" height="461" loading="lazy" alt="Open the full-size chart comparing median total time and preprocessing share for two Ridge models at 5,000, 20,000, and 50,000 training videos">
+      </a>
+      <figcaption><strong>Ridge training time with and without 14 title features.</strong> Each model used the same training videos at each sample size. The chart shows medians across six runs using precomputed features.</figcaption>
+    </figure>
+    <p>At 50,000 training videos, adding the title features increased median preprocessing and fit time from 0.3261 to 0.4384 seconds, about 0.11 seconds per fit. Preprocessing accounted for most of the measured time in both models.</p>
+
+    <h2>Testing</h2>
+    <p>We used AI during development, and I defined what correct behavior meant for the rule-based model. I turned those decisions into tests with explicit expected outputs and failure cases.</p>
+
+    <h3 class="test-heading">What happens when input rows are in a different order?</h3>
+    <p>This test checks that the merge matches videos by ID and preserves each video’s split assignment and title features.</p>
+
+    <div class="test-tables">
+      <table>
+        <caption>Input · Videos (A → B)</caption>
+        <thead><tr><th scope="col">Video ID</th><th scope="col">Title</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>hello</td></tr>
+          <tr><th scope="row">B</th><td>WOW!!</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Inputs · Split and features (B → A)</caption>
+        <thead><tr><th scope="col">Video ID</th><th scope="col">Split</th><th scope="col">Exclamations</th><th scope="col">Caps ratio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">B</th><td>test</td><td>2</td><td>1.0</td></tr>
+          <tr><th scope="row">A</th><td>train</td><td>0</td><td>0.0</td></tr>
+        </tbody>
+      </table>
+      <table class="test-expected">
+        <caption>Expected result · After merging by video ID</caption>
+        <thead><tr><th scope="col">Video ID</th><th scope="col">Title</th><th scope="col">Split</th><th scope="col">Exclamations</th><th scope="col">Caps ratio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>hello</td><td>train</td><td>0</td><td>0.0</td></tr>
+          <tr><th scope="row">B</th><td>WOW!!</td><td><strong>test</strong></td><td><strong>2</strong></td><td>1.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The test passes when there is exactly one row per video and each video keeps the correct split and title features, even when the input rows are reordered.</p>
+
+    <h2>Limitations</h2>
+    <p>The dataset covers videos that had already trended and lacks thumbnails and subscriber counts. The findings describe associations in this sample and cannot establish whether changing a title causes a video to gain views or start trending.</p>
+    <p><a href="https://github.com/kkakkary/yt-clickbait/blob/main/docs/SPEC.md">Project specification</a></p>
+  </main>
+  <footer>San Diego, California · © 2026 Ina Park</footer>
+</body>
+</html>

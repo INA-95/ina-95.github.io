@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Predictive multiplicity | Ina Park</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:opsz,wght@14..32,300..500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="style.css"></head><body>
+<header><nav aria-label="Main navigation"><a class="name" href="index.html">Ina Park</a><a href="index.html#about">About</a><a aria-current="true" href="research.html">Research</a><a href="projects.html">Projects</a></nav></header>
+<main class="narrow article">
+  <a href="research.html">Back to research</a>
+  <h1>When equally accurate models disagree</h1>
+  <p class="meta">UC San Diego · DSC 291 final project · Interpretable machine learning</p>
+  <h2>Research Overview</h2>
+  <p>Predictive multiplicity occurs when equally or nearly equally accurate models disagree about individual predictions. In the COMPAS experiment, adding one feature improved the best observed accuracy and expanded the share of records on which near-optimal models could disagree.</p>
+
+  <h2>Research Question</h2>
+  <ol>
+    <li><strong>Model class.</strong> How does the choice of model class affect disagreement among equally accurate models?</li>
+    <li><strong>Feature availability.</strong> How does adding or withholding a feature change which cases models disagree on?</li>
+    <li><strong>Model selection.</strong> How much can individual predictions change when we apply a false positive rate cap and overall accuracy barely changes?</li>
+  </ol>
+
+  <h2>Study Design</h2>
+  <ol>
+    <li><strong>Model class.</strong> I compared linear classifiers and decision trees of depth at most two on the same four XOR cases, recording the best accuracy and all prediction patterns that achieved it in each class.</li>
+    <li><strong>Feature availability.</strong> In a five-case synthetic experiment, I varied access to the feature that determines the label while keeping the cases, labels, and tree depth limit fixed. On the same 6,172 COMPAS records, I compared trees using age and juvenile felony history with trees that also used an indicator for prior offenses.</li>
+    <li><strong>Model selection.</strong> On COMPAS, I selected the highest-accuracy eligible pattern with no false positive rate cap and with caps of 10%, 20%, and 30%, then measured how often its predictions differed from the two-feature baseline.</li>
+  </ol>
+  <p>Within each condition, I compared distinct prediction patterns at or near the best accuracy. <strong>Ambiguity</strong> is the share of cases where at least one candidate differs from the reference. <strong>Discrepancy</strong> is the largest share of cases on which any single candidate differs from it.</p>
+
+  <h2>Key Findings</h2>
+
+  <p id="finding-1-question"><strong>1. Model Class:</strong> How does the choice of model class affect disagreement among equally accurate models?</p>
+  <figure class="architecture-figure research-table-figure">
+    <div class="results-table-scroll" role="region" aria-labelledby="finding-1-question" tabindex="0">
+      <table class="results-table research-findings" aria-labelledby="finding-1-question" aria-describedby="finding-1-caption">
+        <thead><tr><th scope="col">Model class</th><th scope="col">Best score</th><th scope="col">Optimal patterns</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linear classifiers</th><td>3 of 4</td><td>4</td></tr>
+          <tr><th scope="row">Decision trees of depth at most two</th><td>4 of 4</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption id="finding-1-caption">The four optimal linear patterns each classified three of the four XOR cases correctly, with each pattern missing a different case. A shallow decision tree had one optimal pattern that classified all four correctly.</figcaption>
+  </figure>
+
+  <p id="finding-2-question"><strong>2. Feature Availability:</strong> How does adding or withholding a feature change which cases models disagree on?</p>
+  <figure class="architecture-figure research-table-figure">
+    <div class="results-table-scroll" role="region" aria-labelledby="finding-2-question" tabindex="0">
+      <table class="results-table research-findings" aria-labelledby="finding-2-question" aria-describedby="finding-2-caption">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Withheld</th><th scope="col">Included</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Synthetic · Best score</th><td>4 of 5</td><td>5 of 5</td></tr>
+          <tr><th scope="row">Synthetic · Optimal patterns</th><td>2</td><td>1</td></tr>
+          <tr><th scope="row">COMPAS · Best accuracy</th><td>58.07%</td><td>59.95%</td></tr>
+          <tr><th scope="row">COMPAS · Ambiguity within 0.5 percentage points of best accuracy</th><td>1.04%</td><td>53.09%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption id="finding-2-caption">Providing the label-determining feature left one optimal pattern in the synthetic experiment. In COMPAS, adding the prior-offense indicator improved best accuracy and widened disagreement among near-optimal patterns.</figcaption>
+  </figure>
+
+  <p id="finding-3-question"><strong>3. Model Selection:</strong> How much can individual predictions change when we apply a false positive rate cap and overall accuracy barely changes?</p>
+  <figure class="architecture-figure research-table-figure">
+    <div class="results-table-scroll" role="region" aria-labelledby="finding-3-question" tabindex="0">
+      <table class="results-table research-findings" aria-labelledby="finding-3-question" aria-describedby="finding-3-caption">
+        <thead><tr><th scope="col">Measure</th><th scope="col">No cap</th><th scope="col">Caps of 10%, 20%, or 30%</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Accuracy</th><td>59.95%</td><td>59.48%</td></tr>
+          <tr><th scope="row">Predictions changed from the two-feature baseline</th><td>62.05%</td><td>10.00%</td></tr>
+          <tr><th scope="row">False positive rate</th><td>55.75%</td><td>8.42%</td></tr>
+          <tr><th scope="row">False negative rate</th><td>21.25%</td><td>78.96%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption id="finding-3-caption">All three caps selected the same pattern. It kept more baseline predictions and reduced false positives, while false negatives increased and accuracy fell by 0.47 percentage points.</figcaption>
+  </figure>
+
+  <h2>Implications &amp; Limitations</h2>
+  <p>Model selection can change many individual predictions even when overall accuracy changes by less than half a percentage point. Comparing prediction changes alongside accuracy and error rates makes those trade-offs visible.</p>
+  <p>The COMPAS figures are in-sample. Prediction patterns were selected and evaluated on the same 6,172 records using the recorded rearrest labels.</p>
+
+  <p><a href="https://github.com/INA-95/predictive_multiplicity/blob/main/paper/main.pdf">Read the manuscript</a> · <a href="https://github.com/INA-95/predictive_multiplicity/blob/main/notebook/inspect_data.ipynb">View the experiment notebook</a></p>
+</main><footer>San Diego, California · © 2026 Ina Park</footer></body></html>

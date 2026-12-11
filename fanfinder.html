@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fanfinder | Ina Park</title>
+  <meta name="description" content="A case study on building and evaluating a Text-to-SQL chatbot for nonprofit analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:opsz,wght@14..32,300..500&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="name" href="index.html">Ina Park</a>
+      <a href="index.html#about">About</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="true">Projects</a>
+    </nav>
+  </header>
+  <main class="narrow article">
+    <a href="projects.html">Back to projects</a>
+    <h1>Fanfinder</h1>
+    <p class="meta">Side project · LLM Text-to-SQL chatbot · October 2024–March 2025</p>
+    <img class="project-photo" src="kakao%20impact.png" width="1200" height="675" alt="Group photo at Tech for Impact Lab Connect Day">
+    <h2 id="overview">1. Project Overview</h2>
+    <p>Fanfinder is a conversational analytics chatbot built for nonprofit teams. The six-month project used GPT-4o mini, LangChain, and Google BigQuery to turn natural-language questions into SQL queries and readable answers.</p>
+
+    <h2 id="problem">2. Problem Statement</h2>
+    <p>Nonprofit teams often have useful data but limited access to staff with SQL or analytics expertise. Relying on prepared reports makes it harder to investigate new questions as they arise.</p>
+
+    <h2 id="goal">3. Project Goal</h2>
+    <p>Let staff ask questions in natural-language Korean and get timely, data-backed answers. The system needed to interpret the request, generate and run SQL, and explain the results in a format staff could use.</p>
+
+    <h2 id="architecture">4. Architecture</h2>
+    <figure class="architecture-figure">
+      <ol class="architecture-flow">
+        <li>User input</li>
+        <li>① Intent classifier</li>
+        <li>② Table selector</li>
+        <li>③ Text-to-SQL</li>
+        <li>SQL executor</li>
+        <li>④ Answer generator</li>
+      </ol>
+      <figcaption><strong>Figure 3. End-to-end pipeline.</strong> Fanfinder checks the question’s intent, selects a table, generates SQL, executes it in BigQuery, and turns the returned data into a readable answer.</figcaption>
+    </figure>
+
+    <ol class="architecture-steps" role="list">
+      <li><strong>① Check intent.</strong> Determine whether the question is in scope and flag missing details such as the date range or metric.</li>
+      <li><strong>② Select a table.</strong> Use schema descriptions and examples of common questions to choose a table.</li>
+      <li><strong>③ Generate SQL.</strong> Apply the query rules and selected table’s schema to write a BigQuery query.</li>
+      <li><strong>④ Generate an answer.</strong> Summarize the query results in Korean, show a chart when appropriate, and suggest follow-up questions.</li>
+    </ol>
+
+    <h2 id="qa">5. QA</h2>
+    <p>I built a regression testing workflow that reads questions and expected SQL from Google Sheets and sends the questions to the model through the OpenAI API. We manually recorded the comparison results in the spreadsheet. The evaluation checked SQL syntax, fidelity to the question, and consistency with business rules such as KPI definitions.</p>
+
+    <p>Across 100 test cases, the chatbot achieved <strong>90% SQL syntax accuracy</strong> and <strong>98% intent alignment precision</strong>.</p>
+    <p>Date-range interpretation and metric calculations were the most frequent sources of errors, accounting for 50% and 40% of the failures, respectively. Other failures involved null values, overly broad answers, unrequested row limits, and incorrect table selection. The report records a <strong>20% reduction in the overall error rate</strong> after prompt refinement.</p>
+
+    <p><a href="https://github.com/INA-95/llm-text-to-sql-chatbot/tree/main/evaluation-pipeline">View the evaluation pipeline</a></p>
+
+    <h2 id="result">6. Final Result</h2>
+    <figure class="result-figure">
+      <div class="result-screens">
+        <img class="project-photo result-photo" src="fanfiner_result.webp" width="1200" height="1273" loading="lazy" alt="Three Fanfinder KakaoTalk screens showing visitor trends, a chart of new visitors, and donation metrics">
+      </div>
+      <figcaption><strong>Fanfinder demo.</strong> Screens from the demo version of a Text-to-SQL chatbot on KakaoTalk that helps nonprofits analyze donation data.</figcaption>
+    </figure>
+    <p>In the final version of Fanfinder, staff can ask a question, receive a written summary and visualizations based on the query results, and continue exploring with follow-up questions.</p>
+    <p><a href="https://github.com/INA-95/llm-text-to-sql-chatbot/blob/main/LLM%20Chatbot%20Side%20Project.pdf">Read the full project report (PDF)</a></p>
+  </main>
+  <footer>San Diego, California · © 2026 Ina Park</footer>
+</body>
+</html>
